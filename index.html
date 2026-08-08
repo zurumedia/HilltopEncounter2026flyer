@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b2d86">
+  <title>Hilltop Encounters 26 — Participant Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">H</div>
+      <div>
+        <strong>HILLTOP ENCOUNTERS</strong>
+        <span>26th Annual Conference • Participant Generator</span>
+      </div>
+    </div>
+    <button id="authBtn" class="ghost-btn">Sign in</button>
+  </header>
+
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">WATCHMAN CAMPUS CHARISMATIC FELLOWSHIP</p>
+        <h1>Create your <span>personalized</span> conference flyer.</h1>
+        <p class="hero-copy">Upload your picture, enter your name, preview the official Hilltop Encounters 26 design, and download your participant flyer.</p>
+      </div>
+      <div class="event-pill">
+        <b>UPON THIS ROCK</b>
+        <small>Matt. 16:18 • 13th–16th August</small>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="panel controls">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">PARTICIPANT</p>
+            <h2>Your details</h2>
+          </div>
+          <span class="step">1 / 2</span>
+        </div>
+
+        <label class="field-label" for="name">Full name</label>
+        <input id="name" maxlength="32" placeholder="e.g. Chidinma Chima" autocomplete="name">
+
+        <label class="field-label">Profile picture</label>
+        <label class="upload" for="photo">
+          <input id="photo" type="file" accept="image/*">
+          <span class="upload-icon">＋</span>
+          <strong>Upload your picture</strong>
+          <small>JPG or PNG • A clear face photo works best</small>
+        </label>
+
+        <div class="tip">
+          <b>Tip</b>
+          <span>Use a well-lit portrait. Your photo will automatically be cropped into the circular participant frame.</span>
+        </div>
+
+        <button id="generateBtn" class="primary-btn">Generate my flyer</button>
+        <button id="downloadBtn" class="secondary-btn" disabled>Download PNG</button>
+        <button id="resetBtn" class="text-btn">Reset</button>
+
+        <div class="auth-note">
+          <b>Want saved flyers?</b>
+          <span>Sign in to keep your generated flyer history. This starter version stores demo account data locally in your browser.</span>
+        </div>
+      </aside>
+
+      <section class="panel preview-panel">
+        <div class="preview-heading">
+          <div>
+            <p class="eyebrow">LIVE PREVIEW</p>
+            <h2>Your flyer</h2>
+          </div>
+          <span id="status" class="status">Ready</span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="flyerCanvas" aria-label="Personalized flyer preview"></canvas>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" id="closeModal">×</button>
+      <p class="eyebrow">ACCOUNT</p>
+      <h2 id="modalTitle">Sign in</h2>
+      <p class="muted">Demo authentication for the starter website. Your details stay in this browser.</p>
+      <label class="field-label">Name</label>
+      <input id="accountName" placeholder="Your name">
+      <label class="field-label">Email</label>
+      <input id="accountEmail" type="email" placeholder="you@example.com">
+      <button id="saveAccount" class="primary-btn">Continue</button>
+    </div>
+  </div>
+
+  <footer>
+    <span>Hilltop Encounters 26 Participant Generator</span>
+    <span>Official event information remains fixed in the master template.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
